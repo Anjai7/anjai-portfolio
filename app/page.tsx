@@ -68,10 +68,11 @@ export default function Home() {
             </a>
             <a
               href={links.resume}
-              download
-              className="rounded-md border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-100 transition hover:border-zinc-400"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-md bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-300"
             >
-              Download Resume
+              View Anjai_resume_mar2026
             </a>
             <Link
               href="/writeups"

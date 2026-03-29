@@ -17,7 +17,7 @@ export const links = {
   github: "https://github.com/Anjai7",
   tryHackMe: "https://tryhackme.com/p/AnjaiS",
   hackTheBox: "https://app.hackthebox.com/users/1924437",
-  resume: "/resume.pdf",
+  resume: "/Anjai_resume_mar2026.pdf",
   notionPortfolio:
     "https://meadow-mustang-e54.notion.site/Anjai-S-Portfolio-2ce38b1243aa8018a197f21b999f1d85",
   shortPortfolio: "https://bit.ly/AnjaiPortfolio",
