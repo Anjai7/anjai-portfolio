@@ -1,21 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Anjai S | Aspiring Penetration Tester",
+  title: "Anjai S | eJPT-Certified Penetration Tester",
   description:
-    "Portfolio of Anjai S, a pentester-focused CSE student showcasing security projects, write-ups, and internship-ready skills.",
+    "Portfolio of Anjai S, an eJPT-certified CSE student showcasing VAPT skills, penetration testing reports, security projects, and internship-ready experience.",
 };
 
 export default function RootLayout({
@@ -24,10 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
