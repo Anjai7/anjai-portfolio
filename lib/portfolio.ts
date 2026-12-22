@@ -186,7 +186,6 @@ export const experience = [
     points: [
       "Built mobile features in React Native (member management, analytics, date-range reports, drafts) and Node.js REST APIs with pagination and consolidated dashboard endpoints.",
       "Integrated biometric attendance terminals over HTTP/HTTPS ISAPI with keep-alive pooling, strict 1-scan-per-day enforcement, and database-to-terminal deletion sync.",
-      "Contributed to a multi-service mobile app v1 release (React Native/Expo, Node.js backend, web & admin dashboards, embedding service, Razorpay payments, and privacy/moderation flows).",
     ],
   },
   {
