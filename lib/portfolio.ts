@@ -181,11 +181,12 @@ export const experience = [
   {
     role: "Developer",
     company: "Byte-Bash Technologies",
-    meta: "Remote · React Native",
+    meta: "Remote · Full-stack (React Native, Node.js, SQL, Biometric APIs)",
     period: "Jul 2026 – Present",
     points: [
-      "Build mobile app features in React Native and connect screens to backend APIs.",
-      "Debug issues with app state, input handling, and API calls across mobile builds.",
+      "Built mobile features in React Native (member management, analytics, date-range reports, drafts) and Node.js REST APIs with pagination and consolidated dashboard endpoints.",
+      "Integrated biometric attendance terminals over HTTP/HTTPS ISAPI with keep-alive pooling, strict 1-scan-per-day enforcement, and database-to-terminal deletion sync.",
+      "Shipped v1 releases across mobile and backend services.",
     ],
   },
   {
@@ -220,7 +221,7 @@ export const skillRows = [
   {
     group: "Programming & cloud",
     items:
-      "Python, Bash, JavaScript, TypeScript, React Native, Git, manual test planning, AWS / Azure / GCP basics",
+      "Python, Bash, JavaScript, TypeScript, React Native, Node.js, SQL / Supabase, MongoDB, Git, manual test planning, AWS / Azure / GCP basics",
   },
 ];
 
