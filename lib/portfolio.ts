@@ -1,227 +1,256 @@
 export const profile = {
   name: "Anjai S",
-  role: "eJPT-Certified Penetration Tester",
-  location: "Kanyakumari, Tamil Nadu, India",
-  education: "B.E. Computer Science and Engineering, Expected 2027",
-  college: "Stella Mary's College of Engineering",
-  cgpa: "7.92 / 10",
-  tagline:
-    "eJPT-certified CSE student focused on practical web and network penetration testing, Linux-first workflows, and client-ready reporting.",
-  about:
-    "I work through full attack paths from recon and enumeration to exploitation, privilege escalation, evidence collection, and remediation. My portfolio is built around hands-on labs, published reports, and security tooling projects that show how I think during an assessment.",
-  status: "eJPT Certified - open to VAPT / AppSec internships",
+  title: "Application Security & VAPT",
+  intro:
+    "I’m Anjai, a final-year B.E. CSE student (2027) looking for AppSec and VAPT roles. I break lab targets and write up the fixes, and I’ve tested web and mobile builds for security bugs as a QA intern.",
+  availability: "Open to internships and full-time roles · India or remote",
+  location: "Nagercoil, Tamil Nadu, India",
   email: "anjai0600@gmail.com",
   phone: "+91 7339090319",
+  links: {
+    linkedin: "https://www.linkedin.com/in/anjai-s/",
+    github: "https://github.com/Anjai7",
+    reportsRepo: "https://github.com/Anjai7/pentest-reports",
+    tryhackme: "https://tryhackme.com/p/AnjaiS",
+    htb: "https://app.hackthebox.com/users/1924437",
+    vaptResume: "/Anjai_S_VAPT_Resume.pdf",
+    appsecResume: "/Anjai_S_AppSec_Resume.pdf",
+  },
+  education: {
+    degree: "B.E. Computer Science and Engineering",
+    school: "Stella Mary’s College of Engineering",
+    period: "2023 – 2027",
+    cgpa: "7.92 / 10",
+  },
 };
 
-export const links = {
-  linkedin: "https://www.linkedin.com/in/anjai-s/",
-  github: "https://github.com/Anjai7",
-  tryHackMe: "https://tryhackme.com/p/AnjaiS",
-  hackTheBox: "https://app.hackthebox.com/users/1924437",
-  resume: "/Anjai_S_Cybersecurity_Intern_Resume.pdf",
-  ejpt:
-    "https://www.credential.net/5b29e9d6-6b58-42ae-a595-c2b78398b803#acc.1KqHc6OT",
-  reports: "https://github.com/Anjai7/pentest-reports",
-  notionPortfolio:
-    "https://meadow-mustang-e54.notion.site/Anjai-S-Portfolio-2ce38b1243aa8018a197f21b999f1d85",
-  shortPortfolio: "https://bit.ly/AnjaiPortfolio",
-};
+export interface ReportItem {
+  id: string;
+  title: string;
+  type: "Lab Report" | "CVE Analysis" | "CTF Write-up";
+  platform: string;
+  chain: string[];
+  summary: string;
+  href: string;
+  featured?: boolean;
+}
 
-export const highlights = [
+export const reports: ReportItem[] = [
   {
-    label: "Credential",
-    value: "eJPT Certified",
-    detail: "INE / eLearnSecurity, Jun 2026",
+    id: "01",
+    title: "Injectics: leaked credentials to remote code execution",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["credential leak", "SQLi", "Twig SSTI", "RCE"],
+    summary:
+      "Chained exposed credentials, a client-side-only SQL injection filter, and Twig template injection to reach code execution. Includes CVSS ratings and remediation.",
+    href: "https://meadow-mustang-e54.notion.site/Injectcs-Penetration-Test-Report-2c438b1243aa80c6aa4bc19f735bced3",
+    featured: true,
   },
   {
-    label: "TryHackMe Standing",
-    value: "Top 2%",
-    detail: "198+ practical labs completed",
+    id: "02",
+    title: "Overpass 2: reconstructing a break-in from a packet capture",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["file upload", "reverse shell", "hash cracking", "SSH persistence"],
+    summary:
+      "Analysed a provided packet capture to trace initial access, credential dumping, and a persistent SSH backdoor, then documented recovery steps.",
+    href: "https://meadow-mustang-e54.notion.site/Overpass2-Penetration-Test-Report-2c538b1243aa807d90ebe66e2e77b9c9",
+    featured: true,
   },
   {
-    label: "Security Reports",
-    value: "Client-style writeups",
-    detail: "Findings, impact, evidence, remediation",
+    id: "03",
+    title: "Mr. Robot: misconfigured CMS to root",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["weak auth", "WordPress abuse", "reverse shell", "root"],
+    summary:
+      "Documented the path from exposed WordPress credentials and web-shell upload to local privilege escalation, with proof-of-concept steps and fixes.",
+    href: "https://meadow-mustang-e54.notion.site/Mr-Robot-Penetration-Test-Report-2c238b1243aa801f8aa5e9c94a30b787",
+    featured: true,
   },
   {
-    label: "Education",
-    value: "B.E. CSE - 2027",
-    detail: "CGPA 7.92 / 10",
+    id: "04",
+    title: "React2Shell (CVE-2025-55182) in a Next.js lab",
+    type: "CVE Analysis",
+    platform: "Next.js Lab",
+    chain: ["RSC Flight", "unsafe deserialization", "code execution"],
+    summary:
+      "Analysed unsafe deserialization in React Server Components leading to code execution risk in a controlled Next.js lab.",
+    href: "https://meadow-mustang-e54.notion.site/React2Shell-CVE-2025-55182-2c438b1243aa800a8323e25f609a2c7a",
+    featured: true,
+  },
+  {
+    id: "05",
+    title: "Brooklyn Nine-Nine",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["enumeration", "credential abuse", "privesc"],
+    summary: "Short lab report covering service enumeration, access, and local escalation.",
+    href: "https://meadow-mustang-e54.notion.site/Brooklyn-Nine-Nine-THM-29938b1243aa80c5a9e7cbb66ba4b410",
+  },
+  {
+    id: "06",
+    title: "Overpass",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["auth bypass", "SSH key", "cron privesc"],
+    summary: "Bypassed login validation, recovered an SSH key, and abused a root cron task.",
+    href: "https://meadow-mustang-e54.notion.site/Overpass-THM-29c38b1243aa80fe9c3ad7269b2e8262",
+  },
+  {
+    id: "07",
+    title: "Team",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["vhosts", "LFI", "privesc"],
+    summary: "Virtual host discovery, local file inclusion, and privilege escalation notes.",
+    href: "https://meadow-mustang-e54.notion.site/Team-THM-36a38b1243aa80fda783e4fb7df985e4",
+  },
+  {
+    id: "08",
+    title: "Startup",
+    type: "Lab Report",
+    platform: "TryHackMe",
+    chain: ["anonymous FTP", "web shell", "PCAP"],
+    summary: "Uploaded a shell over anonymous FTP and escalated using traffic analysis.",
+    href: "https://meadow-mustang-e54.notion.site/Startup-37038b1243aa80c18b07e8a750d60d0d",
+  },
+  {
+    id: "09",
+    title: "Cap",
+    type: "Lab Report",
+    platform: "Hack The Box",
+    chain: ["IDOR", "PCAP", "Linux capabilities"],
+    summary: "Used an IDOR to retrieve packet captures, reused exposed credentials, and escalated via Python capabilities.",
+    href: "https://meadow-mustang-e54.notion.site/Cap-HTB-33338b1243aa80e0b16afe1c5f65ff33",
   },
 ];
 
-export const testingStyle = [
-  "Recon and enumeration before exploitation",
-  "Evidence-first reporting with clear business impact",
-  "Linux, web, and network attack paths across lab environments",
-  "Remediation notes that are practical for developers and admins",
-];
-
-export const skills = [
+export const githubWriteups = [
   {
-    category: "Offensive Security",
-    items: [
-      "Penetration Testing",
-      "Web App Security",
-      "VAPT",
-      "Privilege Escalation",
-      "Network Enumeration",
-      "OWASP Top 10",
-      "SQL Injection",
-      "XSS",
-      "IDOR",
-      "SSTI",
-      "Path Traversal",
-      "File Upload Flaws",
-      "OSINT",
-      "PCAP Analysis",
-    ],
+    title: "TryHack3M Bricks Heist",
+    platform: "TryHackMe",
+    summary: "WordPress RCE (CVE-2024-25600), crypto-miner analysis, and ransomware notes.",
+    href: "https://github.com/Anjai7/TryHack3M-Bricks-Heist",
   },
   {
-    category: "Security Tools",
-    items: [
-      "Nmap",
-      "Burp Suite",
-      "Metasploit",
-      "Wireshark",
-      "sqlmap",
-      "Hydra",
-      "Gobuster",
-      "FFUF",
-      "Nikto",
-      "Netcat",
-      "John the Ripper",
-      "Hashcat",
-    ],
+    title: "Bounty Hacker",
+    platform: "TryHackMe",
+    summary: "FTP enumeration, SSH brute-force with Hydra, and tar GTFOBins escalation.",
+    href: "https://github.com/Anjai7/BountyHacker-THM",
   },
   {
-    category: "Systems & Code",
-    items: [
-      "Python",
-      "Bash",
-      "Linux - Kali and Ubuntu",
-      "Windows",
-      "Docker",
-      "TCP/IP",
-      "DNS",
-      "HTTP/S",
-      "SMB",
-      "SSH",
-      "FTP",
-      "Git",
-      "Technical Documentation",
-    ],
+    title: "Basic Pentesting",
+    platform: "TryHackMe",
+    summary: "SMB enumeration, SSH brute-force, LinPEAS, and private key cracking.",
+    href: "https://github.com/Anjai7/BasicPentesting-THM",
+  },
+  {
+    title: "Agent Sudo",
+    platform: "TryHackMe",
+    summary: "Burp Suite user-agent manipulation, steganography, and sudo CVE exploit.",
+    href: "https://github.com/Anjai7/Agent-Sudo-THM",
+  },
+  {
+    title: "RootMe",
+    platform: "TryHackMe",
+    summary: "File upload bypass, directory fuzzing, and SUID Python escalation.",
+    href: "https://github.com/Anjai7/TryHackMe-RootMe",
+  },
+  {
+    title: "Simple CTF",
+    platform: "TryHackMe",
+    summary: "Service enumeration, web exploitation, and basic Linux escalation.",
+    href: "https://github.com/Anjai7/Tryhackme_SimpleCTF",
   },
 ];
 
-export const experiences = [
+export const experience = [
   {
-    title: "Independent Security Researcher",
-    org: "Self-Initiated",
-    period: "Apr 2024 - Present",
+    role: "Quality Assurance Engineer Intern",
+    company: "Dofiq",
+    meta: "Kollam, India · E-learning platform (Web, PWA, Flutter)",
+    period: "Jul – Sep 2026",
     points: [
-      "Maintained top 2% TryHackMe profile standing with 198+ completed practical security labs.",
-      "Executed end-to-end attack chains across Linux and Windows targets: recon, enumeration, exploitation, privilege escalation, and reporting.",
-      "Published client-style penetration test reports with documented findings, impact analysis, evidence, and remediation recommendations.",
-      "Built hands-on experience with common web vulnerabilities including SQL injection, XSS, IDOR, SSTI, path traversal, and file upload flaws.",
+      "Filed 59 bug tickets in Jira across web, PWA, and Flutter builds; verified 11+ fixes after developers patched them.",
+      "Tested access control, session handling, and role permissions across user flows; reported security-relevant defects in Jira and verified patched fixes.",
+      "Tested inputs with SQL injection and XSS payloads, and uploads with renamed extensions and unsupported files. Wrote manual test plans.",
     ],
   },
   {
-    title: "Project Intern",
-    org: "Darrels AM Research & Reverse Engineering Labs",
-    period: "Oct 2024 - Mar 2025",
+    role: "Developer",
+    company: "Byte-Bash Technologies",
+    meta: "Remote · React Native",
+    period: "Jul 2026 – Present",
     points: [
-      "Built an AI-assisted navigation prototype for visually impaired users with Raspberry Pi 5, Hailo-8 TPU, YOLO object detection, and real-time TTS feedback.",
-      "Configured embedded Linux systems and automated startup sequences with cron jobs to reduce manual intervention.",
-      "Strengthened Python scripting, edge AI deployment, and hardware-software integration skills on resource-constrained systems.",
+      "Build mobile app features in React Native and connect screens to backend APIs.",
+      "Debug issues with app state, input handling, and API calls across mobile builds.",
+    ],
+  },
+  {
+    role: "Project Intern",
+    company: "Darrels AM Research & Reverse Engineering Labs",
+    meta: "Nagercoil, India (Hybrid) · Embedded Linux & Hardware",
+    period: "Oct 2024 – Mar 2025",
+    points: [
+      "Built a navigation aid prototype for visually impaired users using a Raspberry Pi 5, Hailo-8 TPU, YOLO object detection, and spoken guidance.",
+      "Stripped an Android phone down to its motherboard and battery and removed bloatware over ADB to run GPS and navigation.",
+      "Hardened SSH on the embedded Linux setup.",
     ],
   },
 ];
 
-export const projects = [
+export const skillRows = [
   {
-    title: "Pentest Reports & CTF Write-ups",
-    stack: "Security documentation, methodology, remediation",
-    repo: links.reports,
-    challenge:
-      "Turn lab compromises into professional assessment narratives that are useful beyond the flag.",
-    approach:
-      "Documented enumeration, exploit reasoning, screenshots, impact, and fixes in a repeatable report format.",
-    outcome:
-      "Created a public body of work that demonstrates assessment discipline, communication, and remediation thinking.",
+    group: "Web security",
+    items:
+      "OWASP Top 10, SQL injection, XSS, IDOR, SSTI, access control, session handling, race conditions, path traversal, file upload testing",
   },
   {
-    title: "Anonymous P2P Chat",
-    stack: "JavaScript, WebRTC, peer-to-peer communication",
-    repo: "https://github.com/Anjai7/Anonymous_p2p_chaT",
-    challenge:
-      "Build a privacy-minded chat flow with minimal centralized dependencies.",
-    approach:
-      "Used WebRTC data channels for direct browser-to-browser communication and kept the architecture lightweight.",
-    outcome:
-      "Demonstrated secure-by-design thinking around communication flows, anonymity, and data minimization.",
+    group: "Tools",
+    items:
+      "Burp Suite, Nmap, sqlmap, FFUF, Gobuster, Metasploit, Wireshark, Hydra, Hashcat, Jira",
+  },
+  {
+    group: "Systems & network",
+    items:
+      "Linux (Kali, Ubuntu), Windows, Docker, TCP/IP, DNS, HTTP/S, SMB, SSH, FTP, PCAP analysis, privilege escalation",
+  },
+  {
+    group: "Programming & cloud",
+    items:
+      "Python, Bash, JavaScript, TypeScript, React Native, Git, manual test planning, AWS / Azure / GCP basics",
   },
 ];
 
-export const reports = [
-  {
-    title: "Injectics - SQLi to SSTI to RCE",
-    summary:
-      "Web app compromise chain moving from credential exposure to SQL injection and template injection-based remote code execution.",
-    link: "https://meadow-mustang-e54.notion.site/Injectcs-Penetration-Test-Report-2c438b1243aa80c6aa4bc19f735bced3",
-  },
-  {
-    title: "Overpass 2 - PCAP Reconstruction and Persistence",
-    summary:
-      "Incident reconstruction from network captures leading to persistence discovery and privilege escalation findings.",
-    link: "https://meadow-mustang-e54.notion.site/Overpass2-Penetration-Test-Report-2c538b1243aa807d90ebe66e2e77b9c9",
-  },
-  {
-    title: "Mr. Robot - CMS Misconfiguration to Root",
-    summary:
-      "Web-to-host attack path including weak auth controls, CMS abuse, and local privilege escalation.",
-    link: "https://meadow-mustang-e54.notion.site/Mr-Robot-Penetration-Test-Report-2c238b1243aa801f8aa5e9c94a30b787",
-  },
-  {
-    title: "React2Shell - CVE-2025-55182",
-    summary:
-      "Research-focused write-up on a Next.js RSC prototype-chain condition leading to potential server-side code execution.",
-    link: "https://meadow-mustang-e54.notion.site/React2Shell-CVE-2025-55182-2c438b1243aa800a8323e25f609a2c7a",
-  },
-];
-
-export const certifications = [
+export const credentials = [
   {
     name: "eLearnSecurity Junior Penetration Tester (eJPT)",
-    issuer: "INE / eLearnSecurity",
-    detail: "Completed Jun 2026",
-    link: links.ejpt,
+    issuer: "INE Security",
+    date: "Jun 2026 – Jun 2029",
+    ref: "Verify ↗",
+    href: "https://www.credential.net/5b29e9d6-6b58-42ae-a595-c2b78398b803",
   },
   {
-    name: "Jr Penetration Tester",
+    name: "INE Certified Cloud Associate (ICCA)",
+    issuer: "INE",
+    date: "Oct 2026 – Oct 2029",
+    ref: "Verify ↗",
+    href: "https://www.credential.net/acc9626b-de21-44f7-8a33-bfe86b029183",
+  },
+  {
+    name: "TryHackMe — Top 1% (198+ labs)",
     issuer: "TryHackMe",
-    link: "https://tryhackme.com/certificate/THM-FQEY5XYIPW",
+    date: "Apr 2024 – Present",
+    ref: "Profile ↗",
+    href: "https://tryhackme.com/p/AnjaiS",
   },
   {
-    name: "Web Fundamentals",
-    issuer: "TryHackMe",
-    link: "https://tryhackme.com/certificate/THM-V6WVPDU5OV",
-  },
-  {
-    name: "Cyber Security 101",
-    issuer: "TryHackMe",
-    link: "https://tryhackme.com/certificate/THM-ZVADVY7LEZ",
-  },
-  {
-    name: "Google IT Support Professional Certificate",
-    issuer: "Google / Coursera",
-    detail: "Completed Apr 2025",
-    link: "https://www.credly.com/badges/26f2fc77-fac7-46ec-83fd-0b51172b0af3",
-  },
-  {
-    name: "AWS Academy Graduate - Cloud Foundations",
-    issuer: "Amazon Web Services",
-    link: "https://www.credly.com/badges/77d99666-06fd-4ebb-8bcc-9678d8d932a6",
+    name: "AWS Academy Graduate — Cloud Foundations",
+    issuer: "AWS",
+    date: "Aug 2024",
+    ref: "Badge ↗",
+    href: "https://www.credly.com/badges/77d99666-06fd-4ebb-8bcc-9678d8d932a6",
   },
 ];
