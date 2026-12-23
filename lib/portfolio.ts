@@ -179,7 +179,7 @@ export const experience = [
     ],
   },
   {
-    role: "Developer",
+    role: "Developer (Part-time)",
     company: "Byte-Bash Technologies",
     meta: "Remote · Full-stack (React Native, Node.js, SQL, Biometric APIs)",
     period: "Jul 2026 – Present",
